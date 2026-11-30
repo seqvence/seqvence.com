@@ -37,6 +37,8 @@ The supported platforms are listed in [data/platforms.yaml](data/platforms.yaml)
 - Amazon Web Services, Microsoft Azure, Google Cloud and Oracle: [gilbarbara/logos](https://github.com/gilbarbara/logos) (`logos/aws.svg`, `microsoft-azure.svg`, `google-cloud.svg`, `oracle.svg`)
 - Kubernetes: [cncf/artwork](https://github.com/cncf/artwork/blob/main/projects/kubernetes/icon/color/kubernetes-icon-color.svg)
 
+The client logos on the About page added on 2026-11-30 are recoloured white for the dark band, with their shapes unchanged: McDonald's, Toyota and Shell from [Simple Icons](https://simpleicons.org/), and ING (`ING Group (wordmark).svg`), Fugro (`Fugro logo.svg`) and Rio Tinto (`Rio Tinto.svg`) from Wikimedia Commons.
+
 The marks identify the platforms Argus runs on. Ownership remains with each provider; check their brand guidelines before changing colours or proportions.
 
 ## Production

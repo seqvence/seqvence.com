@@ -1,10 +1,15 @@
-- name: Alexandru Giurgiu
+- name: Alexandru
   photo: alex.jpg
-  bio: Alex has been involved in the Amsterdam Docker community since its early days and has a passion for building lean, elegant systems. In the trading industry, he wrote automation software and worked on making software run faster.
+  bio: Alex has worked with containers since the early days of the Amsterdam Docker community, where he co-built the platform that tested more than 10,000 containers for Docker's third birthday. In the trading industry, he wrote automation software and made systems run faster. He builds lean, elegant systems.
   linkedin: alexgiurgiu
   x: nustiudinastea
-- name: Valentin Stoican
+- name: Valentin
   photo: vali.jpg
-  bio: Valentin designs and develops products and systems for customers across IT, telecom, medical and financial services. Away from technology, his interests include motorcycles, reading and travel.
+  bio: Valentin has spent more than 12 years building cloud and Kubernetes platforms for companies including Shell, ING, McDonald's, Rio Tinto and Fugro. He was the stability lead for McDonald's production Kubernetes clusters across five countries, modernised the Kubernetes platform at RIPE NCC and has contributed to Argo CD. He holds the CKA, CKAD and CKS certifications and trains teams in Kubernetes.
   linkedin: valentinstoican
   x: vstoi_can
+- name: Paul
+  photo: paul.jpg
+  bio: Paul is a cybersecurity professional based in Belgium, with over 15 years of experience in security engineering, threat hunting, digital forensics and cloud security. He consults mainly in financial services, helping organisations secure complex infrastructure and build security teams that can defend against cyber threats.
+  linkedin: paulpiscuc
+  x: ppiscuc

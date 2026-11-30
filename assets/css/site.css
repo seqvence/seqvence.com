@@ -46,14 +46,17 @@ a:hover { color: var(--indigo); }
 
 /* Header and brand */
 .site-header { border-bottom: 1px solid var(--line); }
-.nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 5rem; }
+.nav-wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand nav cta"; align-items: center; gap: 1rem clamp(1rem, 2.6vw, 2.4rem); min-height: 5rem; }
+.nav-wrap > .brand-lockup { grid-area: brand; }
+.header-cta { grid-area: cta; }
+.site-footer .footer-cta { display: none; }
 .brand-lockup { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .85rem; }
 .brand { display: flex; align-items: center; gap: .5rem; width: fit-content; color: var(--ink); font-size: 1.7rem; font-weight: 640; line-height: 1; letter-spacing: -.045em; text-decoration: none; }
 .brand .argus-mark { width: 2.15rem; height: 2.15rem; }
 .argus-mark-eyes { fill: var(--indigo); }
 .powered-by { display: inline-flex; align-items: center; gap: .5rem; padding-left: .85rem; border-left: 1px solid var(--line-strong); color: var(--muted); font-size: .84rem; line-height: 1.5; white-space: nowrap; }
 .powered-by img { width: auto; height: 1.3rem; }
-.site-header nav { display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.4rem); }
+.site-header nav { grid-area: nav; justify-self: end; display: flex; align-items: center; gap: clamp(1rem, 2.6vw, 2.4rem); }
 .site-header nav > a { font-size: .94rem; font-weight: 550; text-decoration: none; }
 .site-header nav > a[aria-current] { color: var(--indigo); text-decoration: underline; }
 
@@ -86,7 +89,8 @@ h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.035em; }
 
 /* The business helix (layouts/_partials/business-helix.html): labels sit over the drawing at viewBox coordinates */
 .helix { position: relative; container-type: inline-size; aspect-ratio: 600 / 640; }
-.helix > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hx-art, .hx-layers, .hx-story { position: absolute; inset: 0; }
+.hx-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .strands { fill: none; stroke-linecap: round; }
 .strands-back { stroke: #8ea0f0; stroke-width: 1.5; opacity: .3; }
 .strands-front { stroke: #c7d2ff; stroke-width: 2.2; }
@@ -320,16 +324,17 @@ h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.035em; }
 .service-body .framework-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
 
 /* About */
-.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); }
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: clamp(2rem, 4vw, 4rem); }
 .people article { padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .portrait { width: min(100%, 22.375rem); height: auto; }
+.portrait-initial { display: grid; place-items: center; aspect-ratio: 358 / 308; background: var(--night); color: var(--night-text); font-size: 5rem; font-weight: 560; letter-spacing: -.04em; }
 .people h2 { margin: 1.5rem 0 .75rem; font-size: clamp(1.7rem, 2.6vw, 2.4rem); }
 .people p { max-width: 37rem; color: var(--muted); }
 .profile-links { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; margin-top: 1rem; }
 .clients { background: var(--night); color: white; }
-.client-row { display: grid; grid-template-columns: auto 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding-block: 1.8rem; }
+.client-row { display: grid; gap: 1.5rem; padding-block: 2.25rem 2.5rem; }
 .client-row h2 { color: var(--night-text); font-size: .95rem; font-weight: 500; letter-spacing: 0; }
-.client-row ul { list-style: none; padding: 0; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+.client-row ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 1.75rem 3rem; }
 .client-row img { width: auto; max-height: 1.85rem; filter: grayscale(1) contrast(1.7) brightness(2.1); mix-blend-mode: screen; }
 .products { padding-block: clamp(3rem, 5.6vw, 5.7rem); }
 .products .section-heading h2 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
@@ -369,11 +374,14 @@ h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.035em; }
   .hero { grid-template-columns: 1fr; }
   .helix-figure { width: 100%; max-width: 40rem; }
   .services-grid, .outcomes, .facts { grid-template-columns: 1fr; }
-  .client-row { grid-template-columns: 1fr; gap: 1.25rem; }
-  .client-row ul { justify-content: space-around; }
 }
 @media (max-width: 45rem) {
-  .nav-wrap { min-height: 4.25rem; }
+  /* Phones: the header is the brand and the links; "Contact us" moves to the bottom of the page, within thumb reach */
+  .nav-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "nav"; gap: .35rem; min-height: 0; padding-block: .8rem .2rem; }
+  .header-cta { display: none; }
+  .site-footer .footer-cta { display: flex; width: 100%; }
+  .site-header nav { justify-self: stretch; justify-content: space-between; gap: .25rem; }
+  .site-header nav > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .brand { font-size: 1.5rem; }
   .brand .argus-mark { width: 1.85rem; height: 1.85rem; }
   .platform-list { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
@@ -390,11 +398,13 @@ h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.035em; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 38rem) {
-  .nav-wrap { flex-wrap: wrap; gap: .8rem; padding-block: .85rem .7rem; }
-  .site-header nav { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
-  .site-header nav a { display: inline-flex; align-items: center; min-height: 2.45rem; }
   .loop { grid-template-columns: 1fr; }
-  .platform-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .platform-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem .5rem; }
+  .platform-list li { grid-template-rows: 2.6rem auto; gap: .6rem; padding-inline: 0; }
+  .platform-logo { height: 2.6rem; }
+  .platform-logo img { max-width: min(100%, 6rem); }
+  .platform-service { font-size: .8rem; }
+  .playbook-head { flex-direction: column; align-items: flex-start; gap: .6rem; }
   .brand-lockup { flex-wrap: nowrap; gap: .6rem; }
   .powered-by { gap: .35rem; padding-left: .6rem; font-size: .78rem; }
   .powered-by img { height: 1.05rem; }
@@ -406,4 +416,24 @@ h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.035em; }
   .section-heading .text-link { font-size: .9rem; }
   .client-row ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 1rem; }
   .client-row img { max-width: 100%; }
+}
+/* Phones: instead of shrinking the whole drawing, show the helix itself (viewBox x 150 to 290) with the layer names
+   beside it at reading size, and tell the story beneath as a list, one beat at a time. */
+@media (max-width: 40rem) {
+  .helix { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr); column-gap: 1.1rem; aspect-ratio: auto; }
+  .hx-art { position: relative; inset: auto; grid-column: 1; grid-row: 1; aspect-ratio: 140 / 640; overflow: hidden; }
+  .hx-art > svg { right: auto; width: calc(600 / 140 * 100%); left: calc(-150 / 140 * 100%); }
+  .hx-crown { display: none; }
+  .hx-layers { position: relative; inset: auto; grid-column: 2; grid-row: 1; }
+  .hx-layers .hx-left { right: auto; left: 0; width: 100%; align-items: flex-start; text-align: left; font-size: .95rem; }
+  .hx-story { position: static; grid-column: 1 / -1; grid-row: 2; margin-top: 1.75rem; }
+  .hx-story .hx-scene.is-active { display: flex; flex-wrap: wrap; gap: .85rem .5rem; padding-left: 1rem; border-left: 2px solid var(--breach); }
+  .hx-story .hx-label { position: static; flex-basis: 100%; max-width: none; transform: none; font-size: 1rem; }
+  .hx-story .hx-badge { flex-basis: auto; }
+  .hx-story .hx-caption { display: block; margin-bottom: -.4rem; }
+  .hx-story .doc { gap: .6em; padding: .45em .75em .45em .45em; }
+  .hx-story .doc-icon { width: 2.1em; height: 2.1em; }
+  .hx-story .doc-text span { display: block; }
+  .hx-pager { gap: .6rem; }
+  .hx-pager button { min-height: 3.5rem; font-size: .84rem; }
 }
