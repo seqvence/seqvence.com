@@ -4,8 +4,8 @@
 - {name: KPN, image: l-kpn.png}
 - {name: Implicit-Explicit, image: l-ex.png}
 - {name: ING, image: l-ing.svg}
-- {name: McDonald's, image: l-mcdonalds.svg}
-- {name: Toyota, image: l-toyota.svg}
-- {name: Shell, image: l-shell.svg}
+- {name: McDonald's, image: l-mcdonalds-wordmark.svg}
+- {name: Toyota, image: l-toyota-wordmark.svg}
+- {name: Shell, image: l-shell-wordmark.svg}
 - {name: Fugro, image: l-fugro.svg}
 - {name: Rio Tinto, image: l-riotinto.svg}
