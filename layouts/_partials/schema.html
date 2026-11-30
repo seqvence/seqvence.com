@@ -1,0 +1,30 @@
+{{- /* Structured data (schema.org JSON-LD) for search engines and AI agents: the company, the site and the product on
+  every page, plus the FAQ on the homepage and the services on the services page. Built from the same data files as
+  the visible page, so the two can't disagree. */ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $org := printf "%s#organization" $home -}}
+{{- $graph := slice
+  (dict "@type" "Organization" "@id" $org "name" site.Params.company "url" $home
+    "logo" ("images/seqvence-logo.svg" | absURL) "email" site.Params.email
+    "sameAs" (slice "https://github.com/seqvence" "https://www.linkedin.com/company/seqvence"))
+  (dict "@type" "WebSite" "@id" (printf "%s#website" $home) "name" site.Params.product "url" $home
+    "inLanguage" site.Language.Locale "publisher" (dict "@id" $org))
+  (dict "@type" "SoftwareApplication" "@id" (printf "%s#argus" $home) "name" site.Params.product
+    "applicationCategory" "SecurityApplication" "operatingSystem" "Kubernetes" "url" $home
+    "description" site.Params.description "publisher" (dict "@id" $org)
+    "featureList" (apply hugo.Data.services "index" "." "title"))
+-}}
+{{- if .IsHome }}
+  {{- $questions := slice }}
+  {{- range hugo.Data.faq }}
+    {{- $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}
+  {{- end }}
+  {{- $graph = $graph | append (dict "@type" "FAQPage" "@id" (printf "%s#faq" $home) "mainEntity" $questions) }}
+{{- end }}
+{{- if eq .RelPermalink "/services/" }}
+  {{- range hugo.Data.services }}
+    {{- $graph = $graph | append (dict "@type" "Service" "name" .title "serviceType" .title "description" .summary
+      "url" (printf "%s#%s" ("services/" | absURL) .id) "provider" (dict "@id" $org)) }}
+  {{- end }}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

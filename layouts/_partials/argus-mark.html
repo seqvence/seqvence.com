@@ -1,0 +1,9 @@
+{{- /* The Argus mark, as drawn by the product console (apps/web/src/design/ArgusMark.tsx): a faceted helmet whose
+  visor looks back at you. The plates take the current text colour and the eyes the accent colour. Below 26 px the
+  eyes can't be drawn, so the small cut is used. Pass a dict with "size" and an optional "class". */ -}}
+{{- $size := .size | default 32 -}}
+{{- if lt $size 26 -}}
+<svg class="argus-mark {{ .class }}" width="{{ $size }}" height="{{ $size }}" viewBox="14.9 11.9 226.2 226.2" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M89.45 24.7L129.61 13.94L169.96 24.75L199.5 54.29L210.32 94.65L196.78 118.1L196.78 104.21L174.93 66.36L137.08 44.51L93.38 44.51L82.45 50.82L89.45 24.7ZM133.02 87.34L71.67 70.91L96.6 56.51L133.86 56.51L160.14 71.68L133.02 87.34ZM57.23 236.06L45.69 144.72L117.86 164.06L117.86 130.06L45.68 110.72L45.68 107.43L61.21 80.53L127.86 98.39L127.86 195.28L57.23 236.06ZM139.86 97.25L169.14 80.34L184.78 107.43L184.78 194.06L196.09 205.37L157.71 215.66L139.86 197.81L139.86 97.25Z"/></svg>
+{{- else -}}
+<svg class="argus-mark {{ .class }}" width="{{ $size }}" height="{{ $size }}" viewBox="14.9 11.9 226.2 226.2" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M78.3 39.62L93.75 24.17L132 13.92L170.23 24.17L198.23 52.17L208.48 90.41L194.62 114.44L194.62 105.3L173.84 69.31L137.84 48.53L96.28 48.53L72.17 62.45L78.3 39.62ZM135.13 89.51L71.05 72.34L98.44 56.53L135.69 56.53L163.97 72.86L135.13 89.51ZM59.06 236.08L47.52 144.71L47.52 140.74L119.69 160.08L119.69 134.08L47.52 114.74L47.52 107.45L64.08 78.75L131.69 96.87L131.69 194.14L59.06 236.08ZM139.69 96.11L169.97 78.63L186.62 107.45L186.62 194.08L197.93 205.39L159.54 215.68L139.69 195.83L139.69 96.11Z"/><path class="argus-mark-eyes" fill="currentColor" d="M95.69 142.52A7 7 0 1 0 109.69 142.52A7 7 0 1 0 95.69 142.52ZM61.06 132.98A6 6 0 1 0 73.06 132.98A6 6 0 1 0 61.06 132.98Z"/></svg>
+{{- end -}}

@@ -1,0 +1,153 @@
+{{- /* The homepage's figure: the business map drawn as a double helix, one band of rungs per layer Argus keeps in its
+  ontology. Each example threat in data/threats.yaml starts in one layer, climbs to the business application it reaches,
+  then branches into the harm, the standards it breaches and the playbook that responds. The helix itself is generated
+  by design/helix.py; coordinates here share its 600 x 640 viewBox. A short script plays the threats in turn; with
+  reduced motion each one is shown finished and changes only when a tab is chosen. Values are illustrative.
+
+  The tree is told one beat at a time: a branch draws, then its words appear, then the next branch grows. The finding
+  comes first; the breach then climbs to the business application, and $beats (seconds after it arrives) orders the
+  rest. */ -}}
+{{- $bands := slice 102.5 247.5 392.5 537.5 -}}{{/* the centre of each layer's band: business application down to infrastructure */}}
+{{- $findingY := slice 0.0 410.0 460.0 572.0 -}}{{/* where each origin layer's finding is labelled, clear of the playbook at 306 */}}
+{{- $layers := slice "Business application" "Business capability" "Software component" "Infrastructure" -}}
+{{- $speed := div 1.2 435.0 -}}{{/* seconds per viewBox unit as the breach climbs */}}
+{{- $climbsAt := 2.4 -}}{{/* the finding is drawn and described first: branch at .6s, words at 1.1s */}}
+{{- $beats := dict
+  "main" 0.0 "n1" 0.3
+  "impact" 0.3 "impactWords" 0.75
+  "breach" 1.95 "n2" 2.35 "caption" 2.35
+  "iso" 2.45 "isoWords" 2.75
+  "nist" 3.25 "nistWords" 3.55
+  "nis2" 4.05 "nis2Words" 4.35
+  "playbook" 4.95 "playbookWords" 5.3
+-}}
+{{- $threats := hugo.Data.threats -}}
+<figure class="helix-figure">
+  <div class="helix">
+    <svg viewBox="0 0 600 640" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="hx-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".07" stop-color="#fff"/>
+          <stop offset=".93" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="hx-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="640"><rect width="600" height="640" fill="url(#hx-fade)"/></mask>
+      </defs>
+      <g mask="url(#hx-mask)">{{ partial "helix-back.html" . }}</g>
+
+      {{- range $i, $t := $threats }}
+      {{- $oy := index $bands $t.origin }}
+      <g class="hx-scene hx-tree{{ if eq $i 0 }} is-active{{ end }}" data-scene="{{ $i }}">
+        {{- range $layer := seq 0 $t.origin }}
+        {{- $y := index $bands $layer }}
+        {{- $at := cond (eq $layer $t.origin) 0.3 (add $climbsAt (mul (sub $oy $y) $speed)) }}
+        <g class="hx-hot" style="--at: {{ printf "%.2f" $at }}s"><line x1="159" y1="{{ $y }}" x2="271" y2="{{ $y }}"/><circle cx="159" cy="{{ $y }}" r="2.6"/><circle cx="271" cy="{{ $y }}" r="2.6"/></g>
+        {{- end }}
+        <path class="hx-glow hx-draw" pathLength="1" d="M215 {{ $oy }} L215 102.5" style="--at: {{ $climbsAt }}s; --dur: {{ printf "%.2f" (mul (sub $oy 102.5) $speed) }}s"/>
+        <path class="hx-line hx-trunk hx-draw" pathLength="1" d="M215 {{ $oy }} L215 102.5" style="--at: {{ $climbsAt }}s; --dur: {{ printf "%.2f" (mul (sub $oy 102.5) $speed) }}s"/>
+      </g>
+      {{- end }}
+
+      <g mask="url(#hx-mask)">{{ partial "helix-front.html" . }}</g>
+
+      {{- range $i, $t := $threats }}
+      {{- $oy := index $bands $t.origin }}
+      {{- $fy := index $findingY $t.origin }}
+      {{- $crown := add $climbsAt (mul (sub $oy 102.5) $speed) }}{{/* when the breach reaches the business application */}}
+      <g class="hx-scene hx-tree{{ if eq $i 0 }} is-active{{ end }}" data-scene="{{ $i }}">
+        <path class="hx-line hx-draw" pathLength="1" d="M215 {{ $oy }} C280 {{ $oy }} 318 {{ $fy }} 356 {{ $fy }}" style="--at: .6s"/>
+        <path class="hx-line hx-draw" pathLength="1" d="M215 102.5 L288 102.5" style="--at: {{ printf "%.2f" (add $crown $beats.main) }}s; --dur: .3s"/>
+        <path class="hx-line hx-draw" pathLength="1" d="M288 102.5 C312 102.5 322 56 356 56" style="--at: {{ printf "%.2f" (add $crown $beats.impact) }}s; --dur: .45s"/>
+        <path class="hx-line hx-draw" pathLength="1" d="M288 102.5 C306 102.5 300 228 318 228" style="--at: {{ printf "%.2f" (add $crown $beats.breach) }}s; --dur: .4s"/>
+        <path class="hx-line hx-twig hx-draw" pathLength="1" d="M318 228 C340 228 334 152 356 152" style="--at: {{ printf "%.2f" (add $crown $beats.iso) }}s; --dur: .3s"/>
+        <path class="hx-line hx-twig hx-draw" pathLength="1" d="M318 228 C340 228 338 198 356 198" style="--at: {{ printf "%.2f" (add $crown $beats.nist) }}s; --dur: .3s"/>
+        <path class="hx-line hx-twig hx-draw" pathLength="1" d="M318 228 C340 228 338 244 356 244" style="--at: {{ printf "%.2f" (add $crown $beats.nis2) }}s; --dur: .3s"/>
+        <path class="hx-line hx-twig hx-draw" pathLength="1" d="M318 228 C340 228 334 306 356 306" style="--at: {{ printf "%.2f" (add $crown $beats.playbook) }}s; --dur: .35s"/>
+        <circle class="hx-halo hx-pop" cx="215" cy="{{ $oy }}" r="16" style="--at: .3s"/>
+        <circle class="hx-node hx-pop" cx="215" cy="{{ $oy }}" r="5.5" style="--at: .3s"/>
+        {{- range $layer := seq 0 (sub $t.origin 1) }}
+        {{- $y := index $bands $layer }}
+        {{- $at := add $climbsAt (mul (sub $oy $y) $speed) }}
+        <circle class="hx-halo hx-pop" cx="215" cy="{{ $y }}" r="{{ cond (eq $layer 0) 12 10 }}" style="--at: {{ printf "%.2f" $at }}s"/>
+        <circle class="hx-node hx-pop" cx="215" cy="{{ $y }}" r="{{ cond (eq $layer 0) 5 4.5 }}" style="--at: {{ printf "%.2f" $at }}s"/>
+        {{- end }}
+        <circle class="hx-node hx-pop" cx="288" cy="102.5" r="3.5" style="--at: {{ printf "%.2f" (add $crown $beats.n1) }}s"/>
+        <circle class="hx-node hx-pop" cx="318" cy="228" r="3.5" style="--at: {{ printf "%.2f" (add $crown $beats.n2) }}s"/>
+        <circle class="hx-tip hx-pop" cx="356" cy="{{ $fy }}" r="3" style="--at: 1.05s"/>
+        <circle class="hx-tip hx-pop" cx="356" cy="56" r="3" style="--at: {{ printf "%.2f" (add $crown $beats.impactWords) }}s"/>
+        <circle class="hx-tip hx-pop" cx="356" cy="152" r="3" style="--at: {{ printf "%.2f" (add $crown $beats.isoWords) }}s"/>
+        <circle class="hx-tip hx-pop" cx="356" cy="198" r="3" style="--at: {{ printf "%.2f" (add $crown $beats.nistWords) }}s"/>
+        <circle class="hx-tip hx-pop" cx="356" cy="244" r="3" style="--at: {{ printf "%.2f" (add $crown $beats.nis2Words) }}s"/>
+        <circle class="hx-tip hx-pop" cx="356" cy="306" r="3" style="--at: {{ printf "%.2f" (add $crown $beats.playbookWords) }}s"/>
+      </g>
+      {{- end }}
+    </svg>
+
+    {{- range $layer, $name := $layers }}
+    <p class="hx-label hx-left" style="--y: {{ index $bands $layer }}"><span>{{ $name }}</span>
+      {{- range $i, $t := $threats }}<strong class="hx-scene hx-tree{{ if eq $i 0 }} is-active{{ end }}{{ if gt $layer $t.origin }} is-off{{ end }}" data-scene="{{ $i }}">{{ index $t.names $layer }}</strong>{{ end -}}
+    </p>
+    {{- end }}
+
+    {{- range $i, $t := $threats }}
+    {{- $oy := index $bands $t.origin }}
+    {{- $crown := add $climbsAt (mul (sub $oy 102.5) $speed) }}
+    <div class="hx-scene hx-tree{{ if eq $i 0 }} is-active{{ end }}" data-scene="{{ $i }}">
+      <p class="hx-label hx-right hx-in" style="--y: {{ index $findingY $t.origin }}; --at: 1.1s"><span class="tag tag-finding-{{ lower $t.finding_tag }}">{{ $t.finding_tag }}</span><strong>{{ $t.finding | safeHTML }}</strong><span>Found in {{ lower (index $layers $t.origin) }}</span></p>
+      <p class="hx-label hx-right hx-in hx-impact" style="--y: 56; --at: {{ printf "%.2f" (add $crown $beats.impactWords) }}s"><span class="tag tag-risk-{{ lower $t.risk }}">{{ $t.risk }}</span><strong>{{ $t.impact }}</strong><span>{{ $t.impact_detail }}</span></p>
+      <p class="hx-label hx-right hx-in hx-caption" style="--y: 124; --at: {{ printf "%.2f" (add $crown $beats.caption) }}s">Breaches</p>
+      <div class="hx-label hx-right hx-in" style="--y: 152; --at: {{ printf "%.2f" (add $crown $beats.isoWords) }}s">{{ partial "std.html" (dict "fw" "iso" "refs" $t.iso) }}</div>
+      <div class="hx-label hx-right hx-in" style="--y: 198; --at: {{ printf "%.2f" (add $crown $beats.nistWords) }}s">{{ partial "std.html" (dict "fw" "nist" "refs" $t.nist) }}</div>
+      <div class="hx-label hx-right hx-in" style="--y: 244; --at: {{ printf "%.2f" (add $crown $beats.nis2Words) }}s">{{ partial "std.html" (dict "fw" "nis2" "refs" $t.nis2) }}</div>
+      <div class="hx-label hx-right hx-in" style="--y: 306; --at: {{ printf "%.2f" (add $crown $beats.playbookWords) }}s"><span class="doc"><span class="doc-icon">{{ partial "icon-book.html" . }}</span><span class="doc-text"><strong>{{ $t.playbook }}</strong><span>Actionable response playbook</span></span></span></div>
+    </div>
+    {{- end }}
+  </div>
+  <div class="hx-pager" role="group" aria-label="Example threats">
+    {{- range $i, $t := $threats }}
+    <button type="button" data-show="{{ $i }}" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}"><span>{{ $t.level }}</span>{{ $t.label }}</button>
+    {{- end }}
+  </div>
+</figure>
+<script>
+  // Play the example threats in turn: fade the tree out, then show the next threat from its first beat. A tab shows
+  // one directly and restarts the timer. Reduced motion never advances on its own.
+  (() => {
+    const figure = document.querySelector(".helix-figure");
+    if (!figure) return;
+    const helix = figure.querySelector(".helix");
+    const tabs = [...figure.querySelectorAll("[data-show]")];
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const HOLD = 15000, FADE = 900; // about 9 seconds to tell a threat, then time to read it
+    let current = 0, timer = 0, fading = 0;
+    const show = (index) => {
+      current = index;
+      // The threat shown is replaced by a fresh copy, so every one of its animations starts from the first beat.
+      // Hiding a threat doesn't stop its SVG animations in every browser, and rewinding them isn't reliable either.
+      for (const element of figure.querySelectorAll("[data-scene]")) {
+        if (element.dataset.scene !== String(index)) {
+          element.classList.remove("is-active");
+          continue;
+        }
+        const fresh = element.cloneNode(true);
+        fresh.classList.add("is-active");
+        element.replaceWith(fresh);
+      }
+      tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === index)));
+      helix.classList.remove("is-fading");
+    };
+    const advance = () => {
+      helix.classList.add("is-fading");
+      fading = setTimeout(() => show((current + 1) % tabs.length), FADE);
+    };
+    const schedule = () => {
+      clearInterval(timer);
+      if (!still) timer = setInterval(advance, HOLD);
+    };
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => {
+      clearTimeout(fading);
+      show(i);
+      schedule();
+    }));
+    schedule();
+  })();
+</script>

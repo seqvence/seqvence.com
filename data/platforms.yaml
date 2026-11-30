@@ -1,0 +1,26 @@
+# Logo sources are listed in the README. Width and height are each file's intrinsic size.
+- name: Amazon Web Services
+  logo: aws.svg
+  width: 256
+  height: 153
+  service: Amazon EKS
+- name: Microsoft Azure
+  logo: microsoft-azure.svg
+  width: 256
+  height: 242
+  service: Azure Kubernetes Service
+- name: Google Cloud
+  logo: google-cloud.svg
+  width: 256
+  height: 206
+  service: Google Kubernetes Engine
+- name: Oracle Cloud Infrastructure
+  logo: oracle.svg
+  width: 512
+  height: 67
+  service: OCI Kubernetes Engine
+- name: Kubernetes
+  logo: kubernetes.svg
+  width: 230
+  height: 223
+  service: On-premises Kubernetes

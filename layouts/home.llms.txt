@@ -1,0 +1,40 @@
+# {{ site.Params.product }}
+
+> {{ site.Params.description }}
+
+{{ (index hugo.Data.faq 0).a }}
+
+## What {{ site.Params.product }} does
+{{ range hugo.Data.services }}
+- [{{ .title }}]({{ "services/" | absURL }}#{{ .id }}): {{ .summary }}
+{{- end }}
+- [Ransomware and data theft protection]({{ site.Home.Permalink }}#ransomware-protection): closes the openings ransomware groups use in Kubernetes and shows which applications and whose data an attacker could reach.
+
+## Where it runs
+{{ range hugo.Data.platforms }}
+- {{ .service }}
+{{- end }}
+
+It runs as a service or inside your own cloud, installed with Helm, with the AI model you choose.
+
+## Standards it maps to
+- ISO/IEC 27001:2022 Annex A
+- NIST Cybersecurity Framework (CSF) 2.0
+- NIS2, Directive (EU) 2022/2555
+{{- range hugo.Data.services }}{{ range .standards }}
+- {{ . }}
+{{- end }}{{ end }}
+
+## Questions
+{{ range hugo.Data.faq }}
+### {{ .q }}
+
+{{ .a }}
+{{ end }}
+## Pages
+- [Home]({{ site.Home.Permalink }}): what {{ site.Params.product }} does, how it works, and the standards it maps to
+- [Services]({{ "services/" | absURL }}): the services, what each one delivers, and the baselines
+- [About]({{ "about/" | absURL }}): {{ site.Params.company }}, the team behind {{ site.Params.product }}
+
+## Contact
+Email {{ site.Params.email }} to try {{ site.Params.product }} on one of your clusters.

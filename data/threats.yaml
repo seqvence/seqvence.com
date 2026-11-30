@@ -1,0 +1,47 @@
+# The homepage helix's example threats, one for each level of the business map they start in.
+# origin: the layer the finding sits in (1 business capability, 2 software component, 3 infrastructure).
+# names: the business application, business capability, software component and infrastructure, top to bottom.
+# risk: the business-risk level Argus gives it (Severe, High, Moderate or Low).
+# Values are illustrative. Keep each control reference accurate for the finding it is attached to.
+- level: Infrastructure
+  label: Vulnerable image
+  origin: 3
+  names: [Online shop, Take card payments, Checkout API, checkout-api]
+  finding_tag: Critical
+  finding: Image <code>shop/checkout:4.2.1</code> has a critical vulnerability
+  risk: Severe
+  impact: Could expose card payment data
+  impact_detail: Online shop, used by shoppers
+  iso: [A.8.8]
+  nist: [ID.RA-01]
+  nis2: [Art. 21(2)(e)]
+  playbook: "Online shop: card data exposure"
+- level: Software component
+  label: Authentication bypass
+  origin: 2
+  names: [Partner portal, Manage partner orders, Partner API, partner-api]
+  # CVE-2026-53913 (Apache Camel advisory, High): camel-keycloak's KeycloakSecurityPolicy checked the bearer token
+  # only inside its role check, so a policy without required roles let any token through. Affects 4.15.0 to before
+  # 4.18.3 and 4.19.0 to before 4.21.0; fixed in 4.18.3 and 4.21.0. https://camel.apache.org/security/CVE-2026-53913.html
+  finding_tag: High
+  finding: <code>CVE-2026-53913</code> in camel-keycloak 4.20.1 lets any bearer token into Partner API
+  risk: High
+  impact: Could let anyone read and alter partner orders
+  impact_detail: Partner portal, used by partners
+  iso: [A.8.5]
+  nist: [PR.AA-03]
+  nis2: [Art. 21(2)(e)]
+  playbook: "Partner portal: unauthorised access"
+- level: Business capability
+  label: No tested backup
+  origin: 1
+  names: [Warehouse, Fulfil orders, Orders service, orders-db]
+  finding_tag: Medium
+  finding: Fulfil orders has no tested backup of its order data
+  risk: Moderate
+  impact: Could stop order fulfilment after data loss
+  impact_detail: Warehouse, used by staff
+  iso: [A.8.13]
+  nist: [PR.DS-11]
+  nis2: [Art. 21(2)(c)]
+  playbook: "Warehouse: order data loss"
