@@ -300,6 +300,7 @@ h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.035em; }
 .site-footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .94rem; }
 .site-footer nav a:not(.social-link) { text-decoration: none; }
 .site-footer nav a:not(.social-link):hover { text-decoration: underline; }
+.social-links { display: inline-flex; flex-wrap: nowrap; gap: .25rem; }
 .social-link { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: .25rem; }
 .social-link:hover { background: var(--mist); }
 
@@ -380,6 +381,7 @@ h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.035em; }
   .nav-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: "brand" "nav"; gap: .35rem; min-height: 0; padding-block: .8rem .2rem; }
   .header-cta { display: none; }
   .site-footer .footer-cta { display: flex; width: 100%; }
+  .site-footer .social-links { flex-basis: 100%; margin-left: -.7rem; }
   .site-header nav { justify-self: stretch; justify-content: space-between; gap: .25rem; }
   .site-header nav > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .brand { font-size: 1.5rem; }

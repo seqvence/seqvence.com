@@ -52,13 +52,14 @@
       <nav aria-label="Footer">
         <a href="{{ "/services/" | relURL }}">Services</a>
         <a href="{{ "/about/" | relURL }}">About</a>
-        <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
-        <a class="social-link" href="https://github.com/seqvence" aria-label="{{ site.Params.company }} on GitHub">
-          <img src="{{ "images/i-git.svg" | relURL }}" alt="" width="22" height="22">
-        </a>
-        <a class="social-link" href="https://www.linkedin.com/company/seqvence" aria-label="{{ site.Params.company }} on LinkedIn">
-          <img src="{{ "images/i-in.svg" | relURL }}" alt="" width="22" height="20">
-        </a>
+        <span class="social-links">
+          <a class="social-link" href="https://github.com/seqvence" aria-label="{{ site.Params.company }} on GitHub">
+            <img src="{{ "images/i-git.svg" | relURL }}" alt="" width="22" height="22">
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/company/seqvence" aria-label="{{ site.Params.company }} on LinkedIn">
+            <img src="{{ "images/i-in.svg" | relURL }}" alt="" width="22" height="20">
+          </a>
+        </span>
       </nav>
     </div>
   </footer>
