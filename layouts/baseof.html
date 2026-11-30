@@ -37,8 +37,8 @@
         <a href="{{ "/services/" | relURL }}" {{ if eq .RelPermalink "/services/" }}aria-current="page"{{ end }}>Services</a>
         <a href="{{ "/#platforms" | relURL }}">Platforms</a>
         <a href="{{ "/about/" | relURL }}" {{ if eq .RelPermalink "/about/" }}aria-current="page"{{ end }}>About</a>
-        <a class="button button-compact" href="mailto:{{ site.Params.email }}">Contact us</a>
       </nav>
+      <a class="button button-compact header-cta" href="mailto:{{ site.Params.email }}">Contact us</a>
     </div>
   </header>
   <main id="main">{{ block "main" . }}{{ end }}</main>
@@ -48,6 +48,7 @@
         {{ partial "brand-lockup.html" . }}
         <p class="footer-credit">© {{ now.Year }} {{ site.Params.company }}</p>
       </div>
+      <a class="button footer-cta" href="mailto:{{ site.Params.email }}">Contact us</a>
       <nav aria-label="Footer">
         <a href="{{ "/services/" | relURL }}">Services</a>
         <a href="{{ "/about/" | relURL }}">About</a>
