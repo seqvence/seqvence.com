@@ -1,12 +1,25 @@
 baseURL = "https://seqvence.com/"
-title = "Seqvence"
+title = "Argus"
 locale = "en-US"
 enableRobotsTXT = true
 
 [params]
-  description = "Seqvence helps teams design programmable infrastructure, automate cloud operations and improve software delivery."
+  product = "Argus"
+  company = "Seqvence"
+  tagline = "Kubernetes security for ransomware, NIS2 and ISO 27001"
+  description = "Argus is a Kubernetes security agent. It explains each vulnerability by its business impact, maps it to NIS2 and ISO 27001, and fixes it with your approval."
   email = "contact@seqvence.com"
 
 [taxonomies]
   category = "categories"
   tag = "tags"
+
+# /llms.txt: a plain-text summary of the site for AI agents (llmstxt.org), built from the same data files as the pages.
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["html", "rss", "llms"]

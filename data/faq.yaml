@@ -1,0 +1,14 @@
+# Questions shown on the homepage and published as FAQPage structured data (layouts/_partials/schema.html), and in
+# /llms.txt for AI agents. Each answer must stand on its own: AI assistants quote one answer without the rest.
+- q: What is Argus?
+  a: Argus is a security agent for Kubernetes, built by Seqvence. It maps your business applications onto the clusters, workloads and repositories that run them, finds vulnerabilities and misconfigurations, explains each one by the business service and data it puts at risk, and fixes it at the source once a person approves.
+- q: How does Argus help protect against ransomware and data theft?
+  a: Argus closes the openings ransomware groups use in Kubernetes, such as exploitable vulnerabilities, exposed services and secrets, and workloads with more rights than they need. It watches workloads at runtime with Falco and the Kubernetes audit log, contains attacks within limits you set, and shows which applications and whose data an attacker could reach.
+- q: Does Argus help with NIS2 and ISO 27001 compliance?
+  a: Yes. Findings are mapped to the controls in ISO/IEC 27001:2022 Annex A, NIST CSF 2.0 and NIS2 Article 21, with the technical evidence for each control. Argus also drafts incident response plans and playbooks for NIS2's reporting deadlines. Certification still needs policies, people and an auditor.
+- q: Which Kubernetes platforms does Argus support?
+  a: Argus works with Amazon EKS, Azure Kubernetes Service, Google Kubernetes Engine, OCI Kubernetes Engine and on-premises Kubernetes. It runs as a service or inside your own cloud, installed with Helm, with the AI model you choose.
+- q: Does Argus change anything without approval?
+  a: No. Argus reads without asking, but every change needs a person's approval, a plan they approved or a rule they set. Each change is shown as its exact diff first and recorded in a ledger. With read-only access, every change arrives as a merge request through your GitOps flow.
+- q: How can I try Argus?
+  a: Connect one Kubernetes cluster with read-only access. Argus maps what runs and which data it holds, shows what an attacker could reach and proposes the fixes, and nothing changes without your approval. Email contact@seqvence.com to start.

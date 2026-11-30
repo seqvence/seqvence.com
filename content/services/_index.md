@@ -1,6 +1,6 @@
 +++
-title = "Services"
-description = "Cloud infrastructure, software delivery, AI-assisted development, AI adoption and governance, and cybersecurity engineering."
+title = "Kubernetes security services"
+description = "Business impact and threat modelling, ISO 27001, NIST and NIS2 compliance mapping, NIS2 incident response plans, vulnerability remediation and security monitoring for Kubernetes."
 +++
 
-We help engineering teams run cloud infrastructure, secure the path to production and decide where AI can improve their work.
+Every service starts from your business: what you run, what it is for and what a security gap would cost you. Argus works in your clusters on AWS, Azure, Google Cloud, Oracle Cloud and on-premises.

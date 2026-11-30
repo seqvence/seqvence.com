@@ -1,42 +1,70 @@
-- id: cloud-architecture
-  title: Cloud architecture
-  icon: i-cloud.svg
-  summary: Design and automate the infrastructure your applications run on.
-  detail: We help teams define their cloud environments in code, run container platforms and automate the work of keeping them online.
-  work: [Infrastructure consulting, Managed Rancher clusters, Operations automation]
-- id: infrastructure-software
-  title: Infrastructure software
-  icon: i-software.svg
-  summary: Build tools that connect your systems and simplify day-to-day operations.
-  detail: We develop the software around your infrastructure, from APIs that connect services to workers that take repetitive tasks off an operator’s hands.
-  work: [Software development, Systems integration, Automation tooling]
-- id: delivery-pipelines
-  title: Delivery pipelines
-  icon: i-dev.svg
-  summary: Give every change a repeatable path from development to production.
-  detail: We design and manage continuous integration and delivery pipelines, with testing built into the release process.
-  work: [Managed CI/CD pipelines, Testing methodology, Release automation]
-- id: devops-coaching
-  title: DevOps coaching
-  icon: i-config.svg
-  summary: Help development and operations teams work together on delivery.
-  detail: We work alongside your team through agile coaching and practical training in the tools and practices behind DevOps.
-  work: [Agile coaching, Technical training, DevOps transformation]
-- id: ai-assisted-development
-  title: AI-assisted development
-  icon: i-ai-development.svg
-  summary: Put coding assistants to work on everyday tasks, from drafting changes to writing regression tests.
-  detail: We start with a task your developers already do and try it on a real change in your repository. Together we define what context the assistant needs, which tests its output must pass and what a reviewer should check before merging.
-  work: [Repository instructions for coding assistants, AI-assisted test writing, Code review criteria]
-- id: ai-adoption-and-governance
-  title: AI adoption and governance
-  icon: i-ai-governance.svg
-  summary: Choose where to pilot AI and set clear rules for data use, approvals and oversight.
-  detail: We help teams weigh potential uses against the effort and risk involved. For the first pilot, we agree on an owner, which data the tool may access and how to decide whether it is worth rolling out more widely.
-  work: [Use case assessment, Pilot design and evaluation, Internal AI use policies]
-- id: cybersecurity-engineering
-  title: Cybersecurity engineering
-  icon: i-security.svg
-  summary: Find and fix gaps in how people and software gain access to production.
-  detail: We trace a release from source control through the build pipeline into your cloud environment. We review permissions and secrets along the way, prioritize fixes with your team and add checks that flag the same problems in future releases.
-  work: [Cloud access reviews, Secrets management, Build and release security]
+- id: threat-modelling
+  title: Business impact and threat modelling
+  icon: i-assessment.svg
+  summary: Map your business applications onto your clusters and see every security gap by the service and data it puts at risk.
+  detail:
+    - Argus reads what runs in your clusters and proposes the business behind it, in four layers. It covers the business applications your customers and staff use, the capabilities they give the business, the software components behind them and the workloads that run them. Your team confirms the map in its own words.
+    - Argus then builds a threat model for each business application and checks every environment against the baseline you choose. Each gap becomes an issue that says what it puts at risk, such as "Could expose card payment data", so issues are ranked by business risk, not by scanner score.
+  work:
+    - A business map of applications, capabilities, components and infrastructure
+    - A threat model for each business application
+    - Issues ranked by the business risk they carry
+    - Your distance to the baseline, by category
+  standards:
+    - CIS Kubernetes Benchmark
+    - Kubernetes Pod Security Standards
+    - NSA/CISA Kubernetes Hardening Guide
+    - NIST SP 800-190
+    - OWASP Kubernetes Top 10
+- id: compliance-mapping
+  title: Compliance mapping
+  icon: i-compliance.svg
+  summary: Find out where your configuration breaks ISO 27001, NIST CSF 2.0 or NIS2, and why, before an auditor does.
+  detail:
+    - We map each finding Argus records to the controls it affects and explain in plain words why the way something is configured, or left unprotected, puts you in breach. A critical vulnerability left running fails ISO 27001's control on technical vulnerabilities. A workload bound to cluster-admin breaks least privilege.
+    - Every gap comes with the evidence Argus collected, the business application it affects and the fix. Once the fix is verified, the evidence shows that the control is met again.
+  work:
+    - Findings mapped to ISO 27001 Annex A, NIST CSF 2.0 and NIS2 Article 21
+    - A plain-language explanation of each breach
+    - Evidence for every control, kept current
+    - A prioritized plan to close the gaps
+  frameworks: [iso, nist, nis2]
+  standards_note: Argus provides the technical evidence. Certification also needs policies, people and an auditor.
+- id: incident-response
+  title: NIS2 incident response plans and playbooks
+  icon: i-incident.svg
+  summary: Get an incident response plan and a playbook for each business application, ready for NIS2's reporting deadlines.
+  detail:
+    - We build your organisation's incident response plan with Argus, and a playbook for each business application's threat scenarios. Each playbook says who decides whether to keep a service running or take it offline, who preserves evidence, who assesses notification duties under NIS2 and GDPR, and how recovery is verified.
+    - NIS2 requires an early warning within 24 hours of becoming aware of a significant incident, a notification within 72 hours and a final report within a month. The plan names who does each, so nobody works it out during an incident. Argus reviews the plan and playbooks every week against what changed in your environment, and your team approves every revision.
+  work:
+    - An organisation-wide incident response plan
+    - A playbook for each business application's threat scenarios
+    - NIS2 and GDPR notification steps, with named roles
+    - Weekly reviews against changes in your environment
+  frameworks: [nis2]
+  standards_note: Plans follow NIST SP 800-61 Rev. 3 and the incident response outcomes of NIST CSF 2.0.
+- id: vulnerability-remediation
+  title: Vulnerability remediation
+  icon: i-remediation.svg
+  summary: Fix vulnerabilities and misconfigurations at the source, then prove the fix reached every environment.
+  detail:
+    - Argus groups issues by how they are fixed into a plan you approve once. It writes each fix where the workload comes from, as a merge request to the Helm chart or GitOps repository behind it, or as a direct change where you allow one. You see the exact diff before anything runs.
+    - After the change, Argus scans every affected environment again. One fix to a shared chart or image closes the gap everywhere it runs, and only measured evidence resolves an issue.
+  work:
+    - A remediation plan, grouped by fix
+    - Merge requests with the exact diff
+    - Verification evidence for every environment
+    - A ledger of every change that ran
+- id: security-monitoring
+  title: Active security monitoring
+  icon: i-monitoring.svg
+  summary: Deploy runtime detection in your clusters and have Argus watch for attacks and contain them as they happen.
+  detail:
+    - Argus installs and runs a security stack in each cluster, reusing the tools you already have. It covers runtime detection with Falco, Kubernetes audit logs, security logs with Loki, policy guardrails with Kyverno, vulnerability scanning with Trivy and CIS benchmarks with kube-bench.
+    - Argus follows these signals live and filters the noise inside the cluster. Responses you approved in advance run at once. Reversible containment you allow, such as isolating a pod or scaling it to zero, runs without asking. Anything else waits for your approval. A harmless test event checks every signal source every 30 minutes, so a sensor that goes quiet becomes an issue to fix.
+  work:
+    - Runtime detection and audit logging
+    - Response rules and containment you control
+    - Signal health checked every 30 minutes
+    - Lasting fixes added to the environment's plan

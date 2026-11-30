@@ -1,0 +1,17 @@
+{{- /* A badge for a standard and, optionally, the controls cited from it. Pass a dict with "fw" (iso, nist or nis2) and
+  an optional "refs" slice. No standard's logo is used: ISO reserves its logo for ISO and its members, and NIST's logo
+  must not suggest endorsement. NIST CSF references take the colour of their function from NIST's six-function wheel
+  (the colours NIST publishes in its CSF FAQ); NIS2 uses the EU's blue and yellow without the EU emblem. */ -}}
+{{- $names := dict "iso" "ISO/IEC 27001" "nist" "NIST CSF 2.0" "nis2" "NIS2" -}}
+{{- $functions := dict "GV" "govern" "ID" "identify" "PR" "protect" "DE" "detect" "RS" "respond" "RC" "recover" -}}
+<span class="std std-{{ .fw }}">
+  <span class="std-fw">{{ if eq .fw "nist" }}<span class="csf-wheel" aria-hidden="true"></span>{{ end }}{{ index $names .fw }}</span>
+  {{- range .refs -}}
+    {{- if eq $.fw "nist" -}}
+      {{- $function := index $functions (strings.Substr . 0 2) -}}
+      <span class="std-ref csf-{{ $function }}" title="{{ strings.Title $function }}">{{ . }}</span>
+    {{- else -}}
+      <span class="std-ref">{{ . }}</span>
+    {{- end -}}
+  {{- end -}}
+</span>

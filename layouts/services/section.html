@@ -1,12 +1,30 @@
 {{ define "main" }}
-<div class="wrap page-intro"><p class="eyebrow accented">Capabilities</p><h1>Engineering services</h1><div class="lede">{{ .Content }}</div></div>
-<div id="we-offer-the-following-services" class="wrap service-list">
+<div class="wrap page-intro">
+  <h1>Security services for Kubernetes</h1>
+  <div class="lede">{{ .Content }}</div>
+</div>
+<div class="wrap service-list">
   {{ range hugo.Data.services }}
-  <section id="{{ .id }}" class="service-detail">
-    <div><span class="service-icon"><img src="{{ printf "images/%s" .icon | relURL }}" alt=""></span><h2>{{ .title }}</h2></div>
-    <div><p>{{ .detail }}</p><ul>{{ range .work }}<li>{{ . }}</li>{{ end }}</ul></div>
+  <section id="{{ .id }}" class="service-detail" aria-labelledby="{{ .id }}-title">
+    <div class="service-head">
+      <img class="service-glyph" src="{{ printf "images/%s" .icon | relURL }}" alt="" width="40" height="40">
+      <h2 id="{{ .id }}-title">{{ .title }}</h2>
+      <p>{{ .summary }}</p>
+    </div>
+    <div class="service-body">
+      {{ range .detail }}<p>{{ . }}</p>{{ end }}
+      {{ with .frameworks }}<div class="framework-row">{{ range . }}{{ partial "std.html" (dict "fw" .) }}{{ end }}</div>{{ end }}
+      <h3>What you get</h3>
+      <ul>{{ range .work }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ with .standards }}
+      <h3>Baselines</h3>
+      <ul class="standards">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ end }}
+      {{ with .standards_note }}<p class="note">{{ . }}</p>{{ end }}
+    </div>
   </section>
   {{ end }}
-  <a class="button" href="mailto:{{ site.Params.email }}">Discuss a project</a>
 </div>
+{{ partial "platforms.html" . }}
+{{ partial "cta.html" . }}
 {{ end }}
