@@ -1,6 +1,6 @@
 - name: Alexandru
   photo: alex.jpg
-  bio: Alex has worked with containers since the early days of the Amsterdam Docker community, where he co-built the platform that tested more than 10,000 containers for Docker's third birthday. In the trading industry, he wrote automation software and made systems run faster. He builds lean, elegant systems.
+  bio: Alex builds Kubernetes platforms and the software that runs them. At SLB he helped design and build a Kubernetes platform that runs the same way across Azure, AWS and Google Cloud, wrote Kubernetes operators in Go, and led the vector database service behind its generative AI work, contributing fixes upstream to the Milvus operator. Before that, he built a live video platform on Kubernetes that scaled single rooms to tens of thousands of viewers. He has worked with containers since the early days of the Amsterdam Docker community.
   linkedin: alexgiurgiu
   x: nustiudinastea
 - name: Valentin
