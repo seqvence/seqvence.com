@@ -22,3 +22,6 @@
 - name: Kubernetes
   logo: kubernetes.svg
   service: Managed and self-hosted Kubernetes
+- name: On-prem infrastructure
+  logo: server.svg
+  service: On-prem infrastructure (Linux hosts over SSH)

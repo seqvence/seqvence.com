@@ -78,7 +78,6 @@ button { cursor: pointer; }
 .sun, [data-theme="dark"] .moon { display: none; }
 [data-theme="dark"] .sun { display: inline; }
 [data-theme="dark"] .argus-mark { filter: brightness(1.45); }
-.site-footer .footer-cta { display: none; }
 .brand-lockup { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.25rem; }
 .brand { grid-area: brand; display: inline-flex; align-items: center; gap: .8125rem; width: fit-content; color: var(--ink); text-decoration: none; }
 .powered-by { display: inline-flex; align-items: center; gap: .7rem; padding-left: 1.25rem; border-left: 1px solid var(--line); color: var(--muted); font-size: .8125rem; white-space: nowrap; }
@@ -248,30 +247,34 @@ h3 { font-size: 1.32rem; font-weight: 595; letter-spacing: -.025em; line-height:
 
 /* Repository, cloud and infrastructure connectors */
 .platforms { border-block: 1px solid var(--line); }
-.platforms-inner { display: flex; align-items: center; gap: clamp(2rem, 3.2vw, 4rem); padding-block: 2rem; }
-.platforms h2 { color: var(--muted); font: 525 .9rem/1.45 Inter, sans-serif; letter-spacing: -.012em; }
-.platform-list { display: flex; align-items: center; list-style: none; padding: 0; gap: clamp(1.5rem, 3.8vw, 4rem); }
-.platform-list li { display: flex; align-items: center; gap: .55rem; font-size: .9375rem; font-weight: 560; line-height: 1.3; white-space: nowrap; }
+.platforms-inner { padding-block: 1.6rem; }
+.platforms h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  font: 550 1.375rem/1.2 var(--display);
+  letter-spacing: -.025em;
+}
+.platforms h2::before, .platforms h2::after { content: ""; width: 3rem; height: 1px; background: var(--line-strong); }
+.platform-list { display: flex; align-items: center; justify-content: space-between; list-style: none; padding: 0; gap: 1rem; }
+.platform-list li { display: flex; align-items: center; gap: .625rem; font: 560 1.0625rem/1.2 var(--display); letter-spacing: -.018em; white-space: nowrap; }
 .platform-list img { object-fit: contain; width: 1.9rem; height: 2.15rem; }
 .platform-list img[src$="/aws.svg"] { width: 3rem; }
 .platform-list img[src$="/oracle.svg"] { width: 4.25rem; }
 [data-theme="dark"] .platform-list img:is([src$="/github.svg"], [src$="/aws.svg"]) { background: white; border-radius: 6px; padding: 3px; }
-@media (max-width: 76rem) {
-  .platforms-inner { display: block; padding-block: 1.6rem; }
-  .platforms h2 { text-align: center; margin-bottom: 1.125rem; }
-  .platform-list { justify-content: center; gap: 3.5vw; }
+[data-theme="dark"] .platform-list img[src$="/server.svg"] { filter: brightness(1.65); }
+@media (max-width: 82rem) {
+  .platform-list { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: start; gap: .75rem; }
+  .platform-list li { flex-direction: column; white-space: normal; text-align: center; text-wrap: balance; font-size: .9375rem; }
 }
-@media (max-width: 66rem) {
-  .platform-list { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: start; gap: 1rem; }
-  .platform-list li { flex-direction: column; white-space: normal; text-align: center; font-size: .8125rem; }
+@media (max-width: 62rem) {
+  .platform-list { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); gap: 1.25rem .75rem; }
 }
 @media (max-width: 45rem) {
-  /* Center the two repositories above the four clouds, then Kubernetes. */
-  .platform-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 0; }
-  .platform-list li { font-size: .78rem; }
-  .platform-list li:first-child { grid-column: 2; }
-  .platform-list li:nth-child(3) { grid-column: 1; }
-  .platform-list li:last-child { grid-column: 1 / -1; flex-direction: row; justify-content: center; }
+  .platform-list { grid-template-columns: 1fr; gap: .875rem; }
+  .platform-list li { flex-direction: row; justify-content: center; font-size: 1.0625rem; }
 }
 
 /* Sections */
@@ -385,7 +388,6 @@ h3 { font-size: 1.32rem; font-weight: 595; letter-spacing: -.025em; line-height:
 .site-footer nav { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .94rem; }
 .site-footer nav a:not(.social-link) { text-decoration: none; }
 .site-footer nav a:not(.social-link):hover { text-decoration: underline; }
-.social-links { display: inline-flex; flex-wrap: nowrap; gap: .25rem; }
 .social-link { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: .25rem; }
 .social-link:hover { background: var(--mist); }
 
@@ -479,7 +481,6 @@ h3 { font-size: 1.32rem; font-weight: 595; letter-spacing: -.025em; line-height:
   .nav-actions { gap: .25rem; }
   .brand-lockup { flex-direction: column; align-items: flex-start; }
   .powered-by { padding-left: 0; border-left: 0; }
-  .site-footer .social-links { flex-basis: 100%; margin-left: -.7rem; }
   .footer-brand { display: contents; }
   .footer-credit { order: 1; margin-top: 0; }
   .site-header nav { justify-self: stretch; justify-content: space-between; gap: .25rem; }
@@ -498,7 +499,6 @@ h3 { font-size: 1.32rem; font-weight: 595; letter-spacing: -.025em; line-height:
 @media (max-width: 38rem) {
   .playbook-head { flex-direction: column; align-items: flex-start; gap: .6rem; }
   .header-cta { display: none; }
-  .site-footer .footer-cta { display: inline-flex; }
   .hero .waitlist { margin-top: 1.5rem; }
   .hero h1 { letter-spacing: -.038em; }
   .hero .lede { font-size: 1rem; }
