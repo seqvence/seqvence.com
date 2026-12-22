@@ -8,14 +8,14 @@
 {{ range hugo.Data.services }}
 - [{{ .title }}]({{ "services/" | absURL }}#{{ .id }}): {{ .summary }}
 {{- end }}
-- [Ransomware and data theft protection]({{ site.Home.Permalink }}#ransomware-protection): closes the openings ransomware groups use in Kubernetes and shows which applications and whose data an attacker could reach.
+- [Ransomware and data theft protection]({{ site.Home.Permalink }}#ransomware-protection): identifies exposed services and excessive permissions and shows which applications and whose data an attacker could reach.
 
-## Where it runs
+## Connectors
 {{ range hugo.Data.platforms }}
 - {{ .service }}
 {{- end }}
 
-It runs as a service or inside your own cloud, installed with Helm, with the AI model you choose.
+Argus also connects to Linux servers over SSH. It runs as a service or inside your own cloud, installed with Helm, with the AI model you choose.
 
 ## Standards it maps to
 - ISO/IEC 27001:2022 Annex A
@@ -37,4 +37,4 @@ It runs as a service or inside your own cloud, installed with Helm, with the AI 
 - [About]({{ "about/" | absURL }}): {{ site.Params.company }}, the team behind {{ site.Params.product }}
 
 ## Contact
-Email {{ site.Params.email }} to try {{ site.Params.product }} on one of your clusters.
+[Join the Argus waitlist]({{ site.Home.Permalink }}#waitlist) or email {{ site.Params.email }}.

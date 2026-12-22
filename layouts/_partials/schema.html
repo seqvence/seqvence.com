@@ -10,7 +10,7 @@
   (dict "@type" "WebSite" "@id" (printf "%s#website" $home) "name" site.Params.product "url" $home
     "inLanguage" site.Language.Locale "publisher" (dict "@id" $org))
   (dict "@type" "SoftwareApplication" "@id" (printf "%s#argus" $home) "name" site.Params.product
-    "applicationCategory" "SecurityApplication" "operatingSystem" "Kubernetes" "url" $home
+    "applicationCategory" "SecurityApplication" "image" ("images/argus-stack.svg" | absURL) "url" $home
     "description" site.Params.description "publisher" (dict "@id" $org)
     "featureList" (apply hugo.Data.services "index" "." "title"))
 -}}

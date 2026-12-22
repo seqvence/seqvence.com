@@ -6,8 +6,8 @@ enableRobotsTXT = true
 [params]
   product = "Argus"
   company = "Seqvence"
-  tagline = "Kubernetes security for ransomware, NIS2 and ISO 27001"
-  description = "Argus is a Kubernetes security agent. It explains each vulnerability by its business impact, maps it to NIS2 and ISO 27001, and fixes it with your approval."
+  tagline = "Application security across code, cloud and infrastructure"
+  description = "Argus connects source code, cloud infrastructure and on-premises servers to the applications they support. See which security gaps put your business at risk and review fixes before they run."
   email = "contact@seqvence.com"
 
 [taxonomies]

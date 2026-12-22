@@ -1,6 +1,6 @@
 +++
-title = "Kubernetes security services"
-description = "Business impact and threat modelling, ISO 27001, NIST and NIS2 compliance mapping, NIS2 incident response plans, vulnerability remediation and security monitoring for Kubernetes."
+title = "Application security services"
+description = "Threat modelling, compliance mapping, incident response, vulnerability remediation and monitoring across cloud and on-premises infrastructure."
 +++
 
-Every service starts from your business: what you run, what it is for and what a security gap would cost you. Argus works in your clusters on AWS, Azure, Google Cloud, Oracle Cloud and on-premises.
+Trace each application from the repositories that define it to the cloud resources, clusters and servers that run it. Argus shows which risks matter to your business and helps your team decide what to fix first.

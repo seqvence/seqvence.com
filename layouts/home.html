@@ -2,14 +2,11 @@
 <section class="hero-band">
 <div class="hero wrap">
   <div class="hero-copy">
-    <h1>Know what every security gap means for your business.</h1>
-    <p class="lede">Argus is a security agent for Kubernetes. It maps your business applications onto the infrastructure that runs them, so every vulnerability and misconfiguration is explained by the service it puts at risk and the standard it breaks. Then it fixes them, with your approval.</p>
-    <div class="actions">
-      <a class="button button-light" href="mailto:{{ site.Params.email }}?subject=Try%20Argus">Try Argus on your cluster</a>
-      <a class="text-link" href="#how-it-works">See how it works</a>
-    </div>
+    <h1>See what’s at risk,<br><span>from code to cloud.</span></h1>
+    <p class="lede">Argus maps your applications to the code, cloud resources and servers behind them. Its AI security agent shows which gaps could expose customer data or disrupt a service, then proposes fixes for your approval.</p>
+    {{ partial "waitlist.html" "waitlist" }}
   </div>
-  {{ partial "business-helix.html" . }}
+  {{ partial "application.html" . }}
 </div>
 </section>
 
@@ -19,8 +16,8 @@
   <h2 id="protect-title">Protect customer data from ransomware and data breaches</h2>
   <ul class="outcomes">
     <li id="ransomware-protection">
-      <h3>Ransomware and data theft protection for Kubernetes</h3>
-      <p>Ransomware groups now copy customer records and source code before they encrypt anything. Argus closes the openings they use in Kubernetes: exploitable vulnerabilities (CVEs), exposed services and secrets, and workloads with more rights than they need.</p>
+      <h3>Close gaps that expose sensitive data</h3>
+      <p>Ransomware groups now copy customer records and source code before they encrypt anything. Argus flags exposed services, vulnerable software and accounts with excessive permissions so your team can fix them.</p>
     </li>
     <li id="breach-impact">
       <h3>See which data a breach could reach</h3>
@@ -38,28 +35,31 @@
   </ul>
 </section>
 
-<section class="section wrap" id="how-it-works" aria-labelledby="how-title">
-  <div class="section-heading">
-    <h2 id="how-title">Every finding, explained by what it puts at risk</h2>
+<section class="guide" id="how-it-works" aria-labelledby="how-title">
+  <div class="wrap section guide-inner">
+    <div>
+      <h2 id="how-title">From a security finding to business impact</h2>
+      <ol class="loop">
+        <li>
+          <h3>Map your applications</h3>
+          <p>Argus links each application to its repositories, cloud services and infrastructure. Your team confirms which business processes depend on it.</p>
+        </li>
+        <li>
+          <h3>Model the threats</h3>
+          <p>Follow a possible attack from a vulnerable component to the customer data or service it could affect.</p>
+        </li>
+        <li>
+          <h3>Fix the issue at its source</h3>
+          <p>Review the proposed change in Argus, a GitHub pull request or a GitLab merge request.</p>
+        </li>
+        <li>
+          <h3>Verify the result</h3>
+          <p>Argus checks each affected environment again and records the evidence that the gap has closed.</p>
+        </li>
+      </ol>
+    </div>
+    {{ partial "business-helix.html" . }}
   </div>
-  <ol class="loop">
-    <li>
-      <h3>Map the business</h3>
-      <p>Argus reads what runs in your clusters and proposes the business behind it: the applications your customers and staff use, what they let you do, and the components and workloads behind them. You confirm it in your own words.</p>
-    </li>
-    <li>
-      <h3>Model the threats</h3>
-      <p>For each business application, Argus models the threats that matter and checks every environment against your baseline. Each gap becomes an issue that says what it puts at risk.</p>
-    </li>
-    <li>
-      <h3>Fix at the source</h3>
-      <p>Argus plans the fix and writes it as a merge request or an exact change to the repository it comes from. Nothing runs until you approve it.</p>
-    </li>
-    <li>
-      <h3>Prove it is closed</h3>
-      <p>After the change, Argus measures again in every affected environment. Only measured evidence closes an issue.</p>
-    </li>
-  </ol>
 </section>
 
 <section class="standards-band" aria-labelledby="standards-title">
@@ -189,7 +189,7 @@
   <div class="wrap section faq">
     <div class="faq-intro">
       <h2 id="faq-title">Questions about Argus</h2>
-      <p class="lede">What teams ask before they connect their first cluster.</p>
+      <p class="lede">What teams ask before connecting an environment.</p>
     </div>
     <div class="faq-list">
       {{- range hugo.Data.faq }}
