@@ -1,9 +1,9 @@
 - id: threat-modelling
   title: Business impact and threat modelling
   icon: i-assessment.svg
-  summary: Map your business applications onto your clusters and see every security gap by the service and data it puts at risk.
+  summary: Map applications to the infrastructure they depend on. See which services and data each security gap could expose.
   detail:
-    - Argus reads what runs in your clusters and proposes the business behind it, in four layers. It covers the business applications your customers and staff use, the capabilities they give the business, the software components behind them and the workloads that run them. Your team confirms the map in its own words.
+    - Argus uses evidence from your repositories and infrastructure to propose a map with four layers. It covers the business applications your customers and staff use, the capabilities they give the business, the software components behind them and the workloads that run them. Your team confirms the map in its own words.
     - Argus then builds a threat model for each business application and checks every environment against the baseline you choose. Each gap becomes an issue that says what it puts at risk, such as "Could expose card payment data", so issues are ranked by business risk, not by scanner score.
   work:
     - A business map of applications, capabilities, components and infrastructure
@@ -59,7 +59,7 @@
 - id: security-monitoring
   title: Active security monitoring
   icon: i-monitoring.svg
-  summary: Deploy runtime detection in your clusters and have Argus watch for attacks and contain them as they happen.
+  summary: Detect suspicious activity in Kubernetes workloads and respond within the limits you set.
   detail:
     - Argus installs and runs a security stack in each cluster, reusing the tools you already have. It covers runtime detection with Falco, Kubernetes audit logs, security logs with Loki, policy guardrails with Kyverno, vulnerability scanning with Trivy and CIS benchmarks with kube-bench.
     - Argus follows these signals live and filters the noise inside the cluster. Responses you approved in advance run at once. Reversible containment you allow, such as isolating a pod or scaling it to zero, runs without asking. Anything else waits for your approval. A harmless test event checks every signal source every 30 minutes, so a sensor that goes quiet becomes an issue to fix.

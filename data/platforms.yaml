@@ -1,26 +1,24 @@
-# Logo sources are listed in the README. Width and height are each file's intrinsic size.
-- name: Amazon Web Services
+# The labels reflect each connector's scope. Logo sources are in the README.
+- name: GitLab
+  logo: gitlab.svg
+  service: GitLab repositories
+- name: GitHub
+  logo: github.svg
+  service: GitHub repositories
+- name: AWS
   logo: aws.svg
-  width: 256
-  height: 153
-  service: Amazon EKS
-- name: Microsoft Azure
+  wordmark: AWS
+  service: AWS (Amazon EKS)
+- name: Azure
   logo: microsoft-azure.svg
-  width: 256
-  height: 242
-  service: Azure Kubernetes Service
+  service: Azure subscriptions, Microsoft Entra and AKS
 - name: Google Cloud
   logo: google-cloud.svg
-  width: 256
-  height: 206
-  service: Google Kubernetes Engine
-- name: Oracle Cloud Infrastructure
+  service: Google Cloud (Google Kubernetes Engine)
+- name: Oracle Cloud
   logo: oracle.svg
-  width: 512
-  height: 67
-  service: OCI Kubernetes Engine
+  wordmark: Oracle
+  service: Oracle Cloud (OCI Kubernetes Engine)
 - name: Kubernetes
   logo: kubernetes.svg
-  width: 230
-  height: 223
-  service: On-premises Kubernetes
+  service: Managed and self-hosted Kubernetes

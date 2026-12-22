@@ -1,14 +1,12 @@
 <section class="platforms" id="platforms" aria-labelledby="platforms-title">
   <div class="wrap platforms-inner">
-    <div class="platforms-intro">
-      <h2 id="platforms-title">Runs wherever your clusters do</h2>
-      <p>Argus works with managed and self-run Kubernetes alike. Use it as a service, or install it in your own cloud with Helm and the AI model you choose.</p>
-    </div>
+    <h2 id="platforms-title">Connectors</h2>
     <ul class="platform-list">
       {{ range hugo.Data.platforms }}
-      <li>
-        <span class="platform-logo"><img src="{{ printf "images/platforms/%s" .logo | relURL }}" alt="{{ .name }}" width="{{ .width }}" height="{{ .height }}" loading="lazy"></span>
-        <span class="platform-service">{{ .service }}</span>
+      {{ $wordmark := .wordmark | default "" }}
+      <li title="{{ .service }}">
+        <img src="{{ printf "images/platforms/%s" .logo | relURL }}" alt="{{ $wordmark }}" width="34" height="34">
+        {{ with strings.TrimSpace (strings.TrimPrefix $wordmark .name) }}<span>{{ . }}</span>{{ end }}
       </li>
       {{ end }}
     </ul>

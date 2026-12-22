@@ -1,0 +1,10 @@
+{{ define "main" }}
+<section class="hero-band confirmation">
+  <div class="wrap">
+    {{ partial "argus-mark.html" . }}
+    <h1>{{ if hugo.IsServer }}Preview signup saved{{ else }}You’re on the waitlist{{ end }}</h1>
+    {{ if hugo.IsServer }}<p class="lede">This address was saved locally. No email was sent.</p>{{ end }}
+    <a class="button" href="{{ site.Home.RelPermalink }}">Back to Argus</a>
+  </div>
+</section>
+{{ end }}
