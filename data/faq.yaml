@@ -7,7 +7,7 @@
 - q: Does Argus help with NIS2 and ISO 27001 compliance?
   a: Yes. Findings are mapped to the controls in ISO/IEC 27001:2022 Annex A, NIST CSF 2.0 and NIS2 Article 21, with the technical evidence for each control. Argus also drafts incident response plans and playbooks for NIS2's reporting deadlines. Certification still needs policies, people and an auditor.
 - q: Which repositories and infrastructure can I connect?
-  a: Connect GitHub or GitLab repositories, Azure subscriptions, Microsoft Entra, Linux servers over SSH and self-managed Kubernetes. For managed clusters, Argus works with Amazon EKS on AWS, AKS on Azure, GKE on Google Cloud (GCP) and OKE on Oracle Cloud.
+  a: Connect GitHub or GitLab repositories, Azure subscriptions, Microsoft Entra and self-managed Kubernetes. Argus connects over SSH to on-premises Linux servers and Linux virtual machines in your data center or in the cloud. For managed clusters, Argus works with Amazon EKS on AWS, AKS on Azure, GKE on Google Cloud (GCP) and OKE on Oracle Cloud.
 - q: Where can I run Argus?
   a: Use Argus as a service or install it in your own cloud with Helm and the AI model you choose.
 - q: Does Argus change anything without approval?

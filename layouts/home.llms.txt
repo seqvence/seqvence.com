@@ -15,7 +15,7 @@
 - {{ .service }}
 {{- end }}
 
-Argus also connects to Linux servers over SSH. It runs as a service or inside your own cloud, installed with Helm, with the AI model you choose.
+Argus runs as a service or inside your own cloud, installed with Helm, with the AI model you choose.
 
 ## Standards it maps to
 - ISO/IEC 27001:2022 Annex A
