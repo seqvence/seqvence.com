@@ -15,8 +15,6 @@
 - {{ .service }}
 {{- end }}
 
-Argus runs as a service or inside your own cloud, installed with Helm, with the AI model you choose.
-
 ## Standards it maps to
 - ISO/IEC 27001:2022 Annex A
 - NIST Cybersecurity Framework (CSF) 2.0

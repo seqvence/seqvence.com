@@ -1,6 +1,6 @@
 # Argus, powered by Seqvence
 
-This repository builds [seqvence.com](https://www.seqvence.com/), the home of Argus, Seqvence’s AI security agent for applications, cloud infrastructure and source code. Edit the Hugo source here. The old `seqvence.com-html` repository is a deployment snapshot.
+This repository builds [seqvence.com](https://www.seqvence.com/), the home of Argus, Seqvence’s AI security agent for applications, infrastructure and source code. Edit the Hugo source here. The old `seqvence.com-html` repository is a deployment snapshot.
 
 Set product and company names in [hugo.toml](hugo.toml). The site shares the console’s eye, outlined Argus lettering, Inter, Inter Tight and JetBrains Mono. The Seqvence logo in the footer uses its original paths. Update the wordmark in [brand.html](layouts/_partials/brand.html) and the animated sign-in illustration in [application.html](layouts/_partials/application.html) alongside the console. The icon and font licences ship with the assets.
 

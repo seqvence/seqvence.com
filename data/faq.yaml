@@ -1,15 +1,15 @@
 # Questions shown on the homepage and published as FAQPage structured data (layouts/_partials/schema.html), and in
 # /llms.txt for AI agents. Each answer must stand on its own: AI assistants quote one answer without the rest.
 - q: What is Argus?
-  a: Argus is an AI security agent built by Seqvence. It maps applications to their repositories, cloud resources and infrastructure, explains which services or data a security gap could expose, and proposes fixes for your approval.
+  a: Argus is an AI security agent built by Seqvence. It maps each application to its code and infrastructure, explains which services or data a security gap could expose, and proposes fixes for your approval.
 - q: How does Argus help protect against ransomware and data theft?
   a: Argus identifies the openings ransomware groups use, such as exploitable vulnerabilities, exposed services and secrets, and workloads with more rights than they need. On Kubernetes, Argus watches workloads at runtime with Falco and the Kubernetes audit log, contains attacks within limits you set, and shows which applications and whose data an attacker could reach.
 - q: Does Argus help with NIS2 and ISO 27001 compliance?
   a: Yes. Findings are mapped to the controls in ISO/IEC 27001:2022 Annex A, NIST CSF 2.0 and NIS2 Article 21, with the technical evidence for each control. Argus also drafts incident response plans and playbooks for NIS2's reporting deadlines. Certification still needs policies, people and an auditor.
 - q: Which repositories and infrastructure can I connect?
-  a: Connect GitHub or GitLab repositories, Azure subscriptions, Microsoft Entra and self-managed Kubernetes. Argus connects over SSH to on-premises Linux servers and Linux virtual machines in your data center or in the cloud. For managed clusters, Argus works with Amazon EKS on AWS, AKS on Azure, GKE on Google Cloud (GCP) and OKE on Oracle Cloud.
+  a: Connect GitHub or GitLab repositories, Azure subscriptions, Microsoft Entra and self-managed Kubernetes. Argus also connects to physical and virtual Linux servers over SSH. For managed clusters, Argus works with Amazon EKS on AWS, AKS on Azure, GKE on Google Cloud (GCP) and OKE on Oracle Cloud.
 - q: Where can I run Argus?
-  a: Use Argus as a service or install it in your own cloud with Helm and the AI model you choose.
+  a: Use Argus as a service or install it on your own infrastructure with Helm. You choose the AI model.
 - q: Does Argus change anything without approval?
   a: No. Argus reads without asking, but every change needs a person's approval, a plan they approved or a rule they set. Each change is shown as its exact diff first and recorded in a ledger. With read-only access, every change arrives as a merge request through your GitOps flow.
 - q: How can I try Argus?
