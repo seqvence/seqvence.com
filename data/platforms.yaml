@@ -12,9 +12,6 @@
 - name: Azure
   logo: microsoft-azure.svg
   service: Azure subscriptions, Microsoft Entra and AKS
-- name: Kubernetes
-  logo: kubernetes.svg
-  service: Managed and self-hosted Kubernetes
 - name: Google Cloud
   logo: google-cloud.svg
   service: Google Cloud (Google Kubernetes Engine)
@@ -22,3 +19,6 @@
   logo: oracle.svg
   wordmark: Oracle
   service: Oracle Cloud (OCI Kubernetes Engine)
+- name: Kubernetes
+  logo: kubernetes.svg
+  service: Managed and self-hosted Kubernetes

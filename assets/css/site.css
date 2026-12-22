@@ -264,10 +264,13 @@ h3 { font-size: 1.32rem; font-weight: 595; letter-spacing: -.025em; line-height:
   .platform-list li { flex-direction: column; white-space: normal; text-align: center; font-size: .8125rem; }
 }
 @media (max-width: 45rem) {
-  .platform-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem 0; }
-  .platform-list li { width: 25%; font-size: .78rem; }
+  /* Center the two repositories above the four clouds, then Kubernetes. */
+  .platform-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 0; }
+  .platform-list li { font-size: .78rem; }
+  .platform-list li:first-child { grid-column: 2; }
+  .platform-list li:nth-child(3) { grid-column: 1; }
+  .platform-list li:last-child { grid-column: 1 / -1; flex-direction: row; justify-content: center; }
 }
-@media (max-width: 23rem) { .platform-list li { width: 33.33%; } }
 
 /* Sections */
 .section { padding-block: clamp(3rem, 5.6vw, 5.7rem); }
