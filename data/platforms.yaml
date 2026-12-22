@@ -7,7 +7,7 @@
   service: GitHub repositories
 - name: AWS
   logo: aws.svg
-  wordmark: true
+  wordmark: AWS
   service: AWS (Amazon EKS)
 - name: Azure
   logo: microsoft-azure.svg
@@ -20,4 +20,5 @@
   service: Google Cloud (Google Kubernetes Engine)
 - name: Oracle Cloud
   logo: oracle.svg
+  wordmark: Oracle
   service: Oracle Cloud (OCI Kubernetes Engine)

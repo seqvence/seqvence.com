@@ -3,9 +3,10 @@
     <h2 id="platforms-title">Connectors</h2>
     <ul class="platform-list">
       {{ range hugo.Data.platforms }}
+      {{ $wordmark := .wordmark | default "" }}
       <li title="{{ .service }}">
-        <img src="{{ printf "images/platforms/%s" .logo | relURL }}" alt="{{ if .wordmark }}{{ .name }}{{ end }}" width="34" height="34">
-        {{ if not .wordmark }}<span>{{ .name }}</span>{{ end }}
+        <img src="{{ printf "images/platforms/%s" .logo | relURL }}" alt="{{ $wordmark }}" width="34" height="34">
+        {{ with strings.TrimSpace (strings.TrimPrefix $wordmark .name) }}<span>{{ . }}</span>{{ end }}
       </li>
       {{ end }}
     </ul>
