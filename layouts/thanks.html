@@ -3,7 +3,7 @@
   <div class="wrap">
     {{ partial "argus-mark.html" . }}
     <h1>{{ if hugo.IsServer }}Preview signup saved{{ else }}You’re on the waitlist{{ end }}</h1>
-    <p class="lede">{{ if hugo.IsServer }}This address was saved locally. No email was sent.{{ else }}We’ll email you when Argus is ready for you to try.{{ end }}</p>
+    {{ if hugo.IsServer }}<p class="lede">This address was saved locally. No email was sent.</p>{{ end }}
     <a class="button" href="{{ site.Home.RelPermalink }}">Back to Argus</a>
   </div>
 </section>

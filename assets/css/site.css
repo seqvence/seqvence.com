@@ -141,10 +141,10 @@ h3 { font-size: 1.32rem; font-weight: 595; letter-spacing: -.025em; line-height:
 .email-field input::placeholder { color: var(--muted); opacity: .8; }
 .email-field svg { flex: none; }
 .email-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent); }
-.form-note { font-size: .8125rem; color: var(--muted); margin-top: .8rem; }
 .confirmation { display: grid; text-align: center; align-items: center; min-height: 65vh; padding: 5rem 0; }
 .confirmation img { width: 4rem; height: 4rem; margin: auto auto 1.5rem; }
-.confirmation .lede { margin-block: 1rem 2rem; }
+.confirmation .lede { margin-top: 1rem; }
+.confirmation .button { margin-top: 2rem; }
 
 /* The business helix (layouts/_partials/business-helix.html): labels sit over the drawing at viewBox coordinates */
 .helix { position: relative; container-type: inline-size; aspect-ratio: 600 / 640; }

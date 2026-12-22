@@ -13,4 +13,4 @@
 - q: Does Argus change anything without approval?
   a: No. Argus reads without asking, but every change needs a person's approval, a plan they approved or a rule they set. Each change is shown as its exact diff first and recorded in a ledger. With read-only access, every change arrives as a merge request through your GitOps flow.
 - q: How can I try Argus?
-  a: Join the waitlist with your email address. Seqvence will contact you when access is available.
+  a: Join the waitlist with your email address.
