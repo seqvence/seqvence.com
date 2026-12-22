@@ -32,7 +32,9 @@ Use [the local homepage](http://127.0.0.1:1313/) and a test address such as `pre
 
 The local SQLite database is `~/.local/share/seqvence-preview/waitlist.sqlite` for Bun and `/data/waitlist.sqlite` in the Compose volume `preview-data` for Docker. Preview records stay outside the published files. Do not copy them to the production list.
 
-Production uses [Netlify Forms](https://docs.netlify.com/manage/forms/setup/) with an email field and a hidden spam trap. Check that form detection is enabled in the site's Netlify Forms settings before deploying. After deployment verify that `argus-waitlist` is listed under Forms and that a test submission appears there. The success page is `/thanks/`. Netlify stores submissions for review and export. Sending invitations is a separate step.
+Production posts to the [waitlist function](netlify/functions/waitlist.ts). It validates the email, checks the hidden spam trap and saves each address once in the site-wide `argus-waitlist` store in [Netlify Blobs](https://docs.netlify.com/build/data-and-storage/netlify-blobs/). Only successful writes and duplicates redirect to `/thanks/`. Deploy previews use their own deploy-scoped stores. No signup sends an email.
+
+To review the list, open the Seqvence project in Netlify and choose **Blobs → argus-waitlist**. Each record contains `email` and `joinedAt` under a hash of the lowercased address. Keep exports private and outside the checkout.
 
 ## Editing the site
 
@@ -64,4 +66,4 @@ hugo --gc --minify
 
 Deploy the generated `public/` directory. Build from a clean checkout for releases.
 
-For the existing Netlify site, connect its production build to this repository and select the branch containing the refresh. The checked-in `netlify.toml` pins Hugo and sets the build command and publish directory. Check the deploy preview, original article URL and RSS feeds before switching production. Once the source build is serving the existing domain, the HTML snapshot can be archived.
+Netlify builds production from `master`. The checked-in `netlify.toml` selects Hugo and Node and sets the build command and publish directory. Netlify installs the dependencies in `package-lock.json` and bundles the function separately. Test signups on a deploy preview before merging.

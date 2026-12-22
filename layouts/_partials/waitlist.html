@@ -1,6 +1,6 @@
 {{- $id := . -}}
-<form class="waitlist" id="{{ $id }}" name="argus-waitlist" method="post" data-netlify="true" netlify-honeypot="company-url"
-      action="{{ if hugo.IsServer }}http://127.0.0.1:1314/waitlist{{ else }}{{ "thanks/" | relURL }}{{ end }}" aria-label="Join the Argus waitlist">
+<form class="waitlist" id="{{ $id }}" name="argus-waitlist" method="post"
+      action="{{ if hugo.IsServer }}http://127.0.0.1:1314/waitlist{{ else }}/.netlify/functions/waitlist{{ end }}" aria-label="Join the Argus waitlist">
   <input type="hidden" name="form-name" value="argus-waitlist">
   <label hidden>Leave this field empty <input name="company-url" tabindex="-1" autocomplete="off"></label>
   <button class="button waitlist-open" type="button" aria-controls="{{ $id }}-fields" hidden>Join the waiting list</button>

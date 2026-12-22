@@ -20,7 +20,7 @@ services:
     ports:
       - "127.0.0.1:1314:1314"
     volumes:
-      - ./scripts/preview-forms.ts:/app/preview-forms.ts:ro
+      - ./scripts:/app:ro
       - preview-data:/data
 volumes:
   preview-data:

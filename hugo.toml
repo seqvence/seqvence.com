@@ -23,7 +23,3 @@ enableRobotsTXT = true
 
 [outputs]
   home = ["html", "rss", "llms"]
-
-# Preserve the form markup for Netlify's deploy-time HTML processing.
-[minify]
-  disableHTML = true
