@@ -7,7 +7,7 @@ enableRobotsTXT = true
   product = "Argus"
   company = "Seqvence"
   tagline = "Application security across code, cloud and infrastructure"
-  description = "Argus connects source code, cloud infrastructure and on-premises servers to the applications they support. See which security gaps put your business at risk and review fixes before they run."
+  description = "Argus connects source code, cloud services and on-prem infrastructure to the applications they support. See which security gaps put your business at risk and review fixes before they run."
   email = "contact@seqvence.com"
 
 [taxonomies]

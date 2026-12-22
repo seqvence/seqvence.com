@@ -52,7 +52,7 @@ To list another Seqvence product on the About page, add its name, URL and descri
 
 - [GitHub](https://brand.github.com/foundations/logo) and [GitLab](https://about.gitlab.com/press/press-kit/) use the same SVG files as the Argus console.
 - Amazon Web Services, Microsoft Azure, Google Cloud and Oracle: [gilbarbara/logos](https://github.com/gilbarbara/logos) (`logos/aws.svg`, `microsoft-azure.svg`, `google-cloud.svg`, `oracle.svg`)
-- On-premises servers and virtual machines use [Lucide](https://lucide.dev/) Server and MonitorCog from the Argus console’s icon set. Both use the Linux host connection over SSH.
+- On-prem infrastructure uses the [Lucide](https://lucide.dev/) Server icon from the Argus console. The connector supports Linux hosts over SSH.
 - Kubernetes: [cncf/artwork](https://github.com/cncf/artwork/blob/main/projects/kubernetes/icon/color/kubernetes-icon-color.svg)
 
 The client logos on the About page added on 2026-11-30 are recoloured white for the dark band, with their shapes unchanged: McDonald's, Toyota and Shell from [Simple Icons](https://simpleicons.org/), and ING (`ING Group (wordmark).svg`), Fugro (`Fugro logo.svg`) and Rio Tinto (`Rio Tinto.svg`) from Wikimedia Commons.
