@@ -251,7 +251,7 @@ h3 { font-size: 1.32rem; font-weight: 595; letter-spacing: -.025em; line-height:
 .platform-list { display: flex; flex: 1; align-items: center; justify-content: space-between; list-style: none; padding: 0; gap: 1.5rem; }
 .platform-list li { display: flex; align-items: center; gap: .55rem; font-size: .9375rem; font-weight: 560; line-height: 1.3; white-space: nowrap; }
 .platform-list img { object-fit: contain; width: 1.9rem; height: 2.15rem; }
-.platform-list img[src$="/aws.svg"] { width: 2.5rem; }
+.platform-list img[src$="/aws.svg"] { width: 3rem; }
 .platform-list img[src$="/oracle.svg"] { width: min(4.25rem, 95%); }
 [data-theme="dark"] .platform-list img:is([src$="/github.svg"], [src$="/aws.svg"]) { background: white; border-radius: 6px; padding: 3px; }
 @media (max-width: 76rem) {

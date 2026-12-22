@@ -4,8 +4,8 @@
     <ul class="platform-list">
       {{ range hugo.Data.platforms }}
       <li title="{{ .service }}">
-        <img src="{{ printf "images/platforms/%s" .logo | relURL }}" alt="" width="34" height="34">
-        <span>{{ .name }}</span>
+        <img src="{{ printf "images/platforms/%s" .logo | relURL }}" alt="{{ if .wordmark }}{{ .name }}{{ end }}" width="34" height="34">
+        {{ if not .wordmark }}<span>{{ .name }}</span>{{ end }}
       </li>
       {{ end }}
     </ul>
