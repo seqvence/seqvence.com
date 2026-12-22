@@ -133,6 +133,8 @@ h3 { font-size: 1.32rem; font-weight: 595; letter-spacing: -.025em; line-height:
 @keyframes evidence-flow { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -100; } }
 
 .waitlist { width: min(100%, 31.5rem); }
+.waitlist [hidden] { display: none; }
+.cta-inner .waitlist { text-align: end; }
 .hero .waitlist { margin-top: 2.1rem; }
 .waitlist-row { display: flex; flex-wrap: wrap; gap: .65rem; }
 .waitlist-row .button { flex: 1 0 auto; }
@@ -460,6 +462,7 @@ h3 { font-size: 1.32rem; font-weight: 595; letter-spacing: -.025em; line-height:
   .hero-copy { text-align: center; }
   .hero h1 { font-size: clamp(1.95rem, 8.95vw, 3.8rem); margin-bottom: 1rem; }
   .hero .lede, .waitlist { margin-inline: auto; }
+  .cta-inner .waitlist { text-align: start; }
   .business-illustration { max-width: 29rem; }
   .nav-wrap { grid-template-columns: auto 1fr auto; }
   .site-header nav { gap: 1rem; justify-content: center; }

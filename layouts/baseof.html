@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.Language.Locale }}">
+<html data-theme="dark" lang="{{ site.Language.Locale }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,24 +16,22 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ $title }}">
   <meta name="twitter:description" content="{{ $description }}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#10101a">
   <link rel="preload" href="{{ "fonts/inter.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "fonts/inter-tight.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ if eq .Layout "thanks" }}<meta name="robots" content="noindex">{{ end }}
   <script>
     (() => {
       const root = document.documentElement;
-      const system = matchMedia('(prefers-color-scheme: dark)');
       let choice;
       try { choice = localStorage.getItem('argus.theme'); } catch {}
       function apply() {
-        const dark = choice ? choice === 'dark' : system.matches;
+        const dark = choice !== 'light';
         root.dataset.theme = dark ? 'dark' : 'light';
         document.querySelector('meta[name=theme-color]').content = dark ? '#10101a' : '#ffffff';
         document.querySelector('.theme-switch')?.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
       }
       apply();
-      system.addEventListener('change', apply);
       document.addEventListener('DOMContentLoaded', () => {
         const button = document.querySelector('.theme-switch');
         button.hidden = false;
@@ -79,6 +77,20 @@
     </div>
   </header>
   <main id="main">{{ block "main" . }}{{ end }}</main>
+  <script>
+    // Keep a regular, submittable HTML form when JavaScript is unavailable.
+    for (const form of document.querySelectorAll('.waitlist')) {
+      const open = form.querySelector('.waitlist-open');
+      const row = form.querySelector('.waitlist-row');
+      row.hidden = true;
+      open.hidden = false;
+      open.addEventListener('click', () => {
+        open.hidden = true;
+        row.hidden = false;
+        row.querySelector('input').focus();
+      });
+    }
+  </script>
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
